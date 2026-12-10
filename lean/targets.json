@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-092515-B8E4-TamuraYamagamiHadamardSojournRigidity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider the two-state discrete-time quantum walk on $\\mathbb Z$ starting at the origin, with the left and right directions as the fixed coin basis. Let $U$ be a complex $2\\times2$ unitary coin and $\\phi\\in\\mathbb C^2$ any unit initial vector. Put $S_L=\\Pi_L U$ and $S_R=\\Pi_R U$, where $\\Pi_L,\\Pi_R$ project onto the left and right coordinates.\n\nFor a path with successive directions $s_1,\\ldots,s_n$, use the operator $S_{s_n}\\cdots S_{s_1}$ and write $X_j$ for the position after $j$ steps. Count an interval $[j,j+1)$ as positive when $X_j>0$ or when $X_j=0$ and $X_{j+1}=1$. Let $\\Gamma_n(k)$ be the sum of the path operators over paths that return to the origin at step $n$ and have exactly $k$ positive intervals. Write $w_n(k)=\\|\\Gamma_n(k)\\phi\\|_2^2$ and $T_m=\\sum_{j=0}^{4m} w_{4m}(j)$. The conditional law is exactly uniform at time $4m$ if $T_m>0$ and $w_{4m}(k)/T_m$ is $1/(2m-1)$ for $k=2,4,\\ldots,4m-2$ and zero for all other nonnegative $k$.\n\nAre the following three conditions equivalent for every such pair $(U,\\phi)$?\n\n1. The conditional law is exactly uniform at time $8$.\n2. Every entry of $U$ in the fixed direction basis has modulus $1/\\sqrt{2}$.\n3. The conditional law is exactly uniform at every time $4m$ for integers $m\\ge 1$.",
+          "title": "Tamura–Yamagami Hadamard sojourn rigidity for two-state unitary coins",
+          "value": "Exact uniformity at step $8$ for even one unit initial state would determine the entry moduli and force the same uniform laws for every unit initial state at all positive multiples of four."
+        },
+        "zh": {
+          "statement": "考虑从原点出发、在整数直线 $\\mathbb Z$ 上作离散时间演化的两态量子游走。固定左右方向为硬币空间的基。设 $U$ 为任意 $2\\times2$ 复酉硬币矩阵，$\\phi\\in\\mathbb C^2$ 为任意单位初态。记左右坐标的投影为 $\\Pi_L,\\Pi_R$，并令 $S_L=\\Pi_L U$、$S_R=\\Pi_R U$。\n\n沿方向 $s_1,\\ldots,s_n$ 依次行进的路径对应算子 $S_{s_n}\\cdots S_{s_1}$，记第 $j$ 步后的位置为 $X_j$。如果 $X_j>0$，或者 $X_j=0$ 且 $X_{j+1}=1$，就把时间区间 $[j,j+1)$ 计为正区间。令 $\\Gamma_n(k)$ 为在第 $n$ 步回到原点且恰有 $k$ 个正区间的所有路径的算子之和。记 $w_n(k)=\\|\\Gamma_n(k)\\phi\\|_2^2$，并令 $T_m=\\sum_{j=0}^{4m}w_{4m}(j)$。如果 $T_m>0$，且 $w_{4m}(k)/T_m$ 在 $k=2,4,\\ldots,4m-2$ 时为 $1/(2m-1)$、在其他非负整数 $k$ 处为零，就称第 $4m$ 步的条件分布恰为均匀分布。\n\n对每一对这样的 $(U,\\phi)$，下列三个条件是否等价？\n\n1. 第 $8$ 步的条件分布恰为均匀分布。\n2. $U$ 在固定方向基中的每个矩阵元的模都是 $1/\\sqrt{2}$。\n3. 对每个整数 $m\\ge 1$，第 $4m$ 步的条件分布都恰为均匀分布。",
+          "title": "Tamura–Yamagami 两态酉量子游走的 Hadamard 正停留时间刚性",
+          "value": "只要有一个单位初态在第 $8$ 步给出精确均匀分布，就能确定硬币矩阵元的模，并推出每个单位初态在所有正的四倍数时刻都给出相应的均匀分布。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shunya Tamura",
+          "Tomoki Yamagami"
+        ],
+        "locator": "arXiv:2609.05033v1, §5, p. 17, the paragraphs beginning “As a future problem” and “In this paper, we fixed the initial state”. 第 5 节第 17 页，分别以“As a future problem”和“In this paper, we fixed the initial state”开头的两段。",
+        "path": "README.md",
+        "prior_credit": "Konno established the exact uniform law for the standard Hadamard walk. Tamura and Yamagami, Theorem 3.1, characterized it for real rotation coins with the fixed state $(1,i)^{\\mathsf T}/\\sqrt{2}$ and asked in §5 about general unitary coins and varying initial states. TrureTuring's exactUniform_rigidity settles the fixed direction basis formulation of issue #35030, including time $4$ in the all-times condition.",
+        "revision": "5ec3db7d881d3422826a5f0d015e869a31ebcec5",
+        "sha256": "803a929fa52a0c75eb5927ed34858f25d5a055a9d9561970ca2188c2c650bae8"
+      },
+      "state": "preparing",
+      "target_digest": "261de48707b02592f073f3d753fa8b9f09ec3a9621ec1cfd2ab644f261341542"
+    }
+  }
 }
