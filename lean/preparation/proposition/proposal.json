@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The coin satisfies $U^\\dagger U=I_2$ and the initial vector has $\\|\\phi\\|_2^2=1$. The direction projections are fixed.",
+      "id": "walk-domain-and-unit-inputs",
+      "lean_fragment": "∀ (U : Matrix (Fin 2) (Fin 2) ℂ) (φ : Fin 2 → ℂ),\n    Uᴴ * U = 1 →\n    (∑ i, Complex.normSq (φ i)) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $S_L=\\Pi_L U$ and $S_R=\\Pi_R U$, where $\\Pi_L,\\Pi_R$ project onto the left and right coordinates.\n\nFor a path with successive directions $s_1,\\ldots,s_n$, use the operator $S_{s_n}\\cdots S_{s_1}$",
+      "id": "direction-projections-and-path-order",
+      "lean_fragment": "fun i j => if i = hadamardSojournDirection right then U i j else 0\n\n/-- The operator for the first move is the rightmost factor. -/\nprivate noncomputable def hadamardSojournWordOperator\n    (U : HadamardSojournCoin) : List Bool → HadamardSojournCoin\n  | [] => 1\n  | right :: rest => hadamardSojournWordOperator U rest * hadamardSojournStep U right",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count an interval $[j,j+1)$ as positive when $X_j>0$ or when $X_j=0$ and $X_{j+1}=1$.",
+      "id": "positive-interval-rule",
+      "lean_fragment": "(if 0 < x ∨ (x = 0 ∧ right = true) then 1 else 0) +\n      hadamardSojournPositiveIntervals (x + hadamardSojournDisplacement right) rest",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Gamma_n(k)$ be the sum of the path operators over paths that return to the origin at step $n$ and have exactly $k$ positive intervals.",
+      "id": "return-paths-and-coherent-amplitude",
+      "lean_fragment": "(hadamardSojournWords n).filter fun w =>\n    decide ((w.map hadamardSojournDisplacement).sum = 0 ∧\n      hadamardSojournPositiveIntervals 0 w = k)\n\n/-- Coherent sum of the operators of return paths with the given count. -/\nprivate noncomputable def hadamardSojournAmplitude\n    (U : Matrix (Fin 2) (Fin 2) ℂ) (n k : ℕ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  ((hadamardSojournReturningWords n k).map (hadamardSojournWordOperator U)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $w_n(k)=\\|\\Gamma_n(k)\\phi\\|_2^2$",
+      "id": "squared-state-weight",
+      "lean_fragment": "private noncomputable def hadamardSojournNormSquared (v : Fin 2 → ℂ) : ℝ :=\n  ∑ i, Complex.normSq (v i)\n\nprivate noncomputable def hadamardSojournWeight\n    (U : Matrix (Fin 2) (Fin 2) ℂ) (φ : Fin 2 → ℂ) (n k : ℕ) : ℝ :=\n  hadamardSojournNormSquared (hadamardSojournAmplitude U n k *ᵥ φ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $T_m=\\sum_{j=0}^{4m} w_{4m}(j)$. The conditional law is exactly uniform at time $4m$ if $T_m>0$ and $w_{4m}(k)/T_m$",
+      "id": "positive-normalization",
+      "lean_fragment": "let total := ∑ j ∈ Finset.range (4 * m + 1), hadamardSojournWeight U φ (4 * m) j\n  0 < total ∧ ∀ k : ℕ,\n    hadamardSojournWeight U φ (4 * m) k / total",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$w_{4m}(k)/T_m$ is $1/(2m-1)$ for $k=2,4,\\ldots,4m-2$ and zero for all other nonnegative $k$.",
+      "id": "uniform-support-and-zero-mass",
+      "lean_fragment": "hadamardSojournWeight U φ (4 * m) k / total =\n      if 0 < k ∧ k < 4 * m ∧ Even k then 1 / (2 * (m : ℝ) - 1) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are the following three conditions equivalent for every such pair $(U,\\phi)$?\n\n1. The conditional law is exactly uniform at time $8$.\n2. Every entry of $U$ in the fixed direction basis has modulus $1/\\sqrt{2}$.",
+      "id": "time-eight-if-and-only-if-moduli",
+      "lean_fragment": "hadamardSojournExactUniform U φ 2 ↔ ∀ i j, ‖U i j‖ = 1 / Real.sqrt 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. Every entry of $U$ in the fixed direction basis has modulus $1/\\sqrt{2}$.\n3. The conditional law is exactly uniform at every time $4m$ for integers $m\\ge 1$.",
+      "id": "moduli-if-and-only-if-all-positive-fourfold-times",
+      "lean_fragment": "((∀ i j, ‖U i j‖ = 1 / Real.sqrt 2) ↔\n        ∀ m : ℕ, 1 ≤ m → hadamardSojournExactUniform U φ m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5ec3db7d881d3422826a5f0d015e869a31ebcec5",
+  "reading": {
+    "en": {
+      "contribution": "In the fixed left and right direction basis the target relates a time-eight uniform law, equal moduli of all four coin entries, and uniformity at each positive multiple of four for every eligible coin-state pair.",
+      "credit": "Konno established the standard Hadamard uniform law. Tamura and Yamagami proved rotation-family rigidity for one fixed unit state and asked about general unitary coins and varying states. TrureTuring’s exactUniform_rigidity supplies the fixed-basis result registered in issue #35030.",
+      "motivation": "The return-conditioned sojourn law at time eight may identify a balanced two-state coin and predict exact uniformity at all positive multiples of four, independently of which unit coin state is chosen.",
+      "statement": "Consider the two-state discrete-time quantum walk on $\\mathbb Z$ starting at the origin, with the left and right directions as the fixed coin basis. Let $U$ be a complex $2\\times2$ unitary coin and $\\phi\\in\\mathbb C^2$ any unit initial vector. Put $S_L=\\Pi_L U$ and $S_R=\\Pi_R U$, where $\\Pi_L,\\Pi_R$ project onto the left and right coordinates.\n\nFor a path with successive directions $s_1,\\ldots,s_n$, use the operator $S_{s_n}\\cdots S_{s_1}$ and write $X_j$ for the position after $j$ steps. Count an interval $[j,j+1)$ as positive when $X_j>0$ or when $X_j=0$ and $X_{j+1}=1$. Let $\\Gamma_n(k)$ be the sum of the path operators over paths that return to the origin at step $n$ and have exactly $k$ positive intervals. Write $w_n(k)=\\|\\Gamma_n(k)\\phi\\|_2^2$ and $T_m=\\sum_{j=0}^{4m} w_{4m}(j)$. The conditional law is exactly uniform at time $4m$ if $T_m>0$ and $w_{4m}(k)/T_m$ is $1/(2m-1)$ for $k=2,4,\\ldots,4m-2$ and zero for all other nonnegative $k$.\n\nAre the following three conditions equivalent for every such pair $(U,\\phi)$?\n\n1. The conditional law is exactly uniform at time $8$.\n2. Every entry of $U$ in the fixed direction basis has modulus $1/\\sqrt{2}$.\n3. The conditional law is exactly uniform at every time $4m$ for integers $m\\ge 1$.",
+      "title": "Tamura–Yamagami Hadamard sojourn rigidity for two-state unitary coins"
+    },
+    "zh": {
+      "contribution": "在固定左右方向投影下，对每一对复酉硬币和单位初态，形式化八步恰为均匀、四个矩阵元的模均为二的平方根的倒数，以及所有正四倍数时刻恰为均匀之间的等价关系。",
+      "credit": "Konno 建立标准 Hadamard 游走的均匀律。Tamura 和 Yamagami 证明了单个固定初态下的旋转硬币族刚性，并提出一般复酉硬币和变动初态的研究问题。固定方向基版本由 TrureTuring 的 exactUniform_rigidity 解答，对应议题 #35030。",
+      "motivation": "考察返回原点条件下的正停留时间分布，判断八步的精确均匀性是否足以识别平衡硬币，并确定所有正四倍数时刻和所有单位初态的均匀性。",
+      "statement": "考虑从原点出发、在整数直线 $\\mathbb Z$ 上作离散时间演化的两态量子游走。固定左右方向为硬币空间的基。设 $U$ 为任意 $2\\times2$ 复酉硬币矩阵，$\\phi\\in\\mathbb C^2$ 为任意单位初态。记左右坐标的投影为 $\\Pi_L,\\Pi_R$，并令 $S_L=\\Pi_L U$、$S_R=\\Pi_R U$。\n\n沿方向 $s_1,\\ldots,s_n$ 依次行进的路径对应算子 $S_{s_n}\\cdots S_{s_1}$，记第 $j$ 步后的位置为 $X_j$。如果 $X_j>0$，或者 $X_j=0$ 且 $X_{j+1}=1$，就把时间区间 $[j,j+1)$ 计为正区间。令 $\\Gamma_n(k)$ 为在第 $n$ 步回到原点且恰有 $k$ 个正区间的所有路径的算子之和。记 $w_n(k)=\\|\\Gamma_n(k)\\phi\\|_2^2$，并令 $T_m=\\sum_{j=0}^{4m}w_{4m}(j)$。如果 $T_m>0$，且 $w_{4m}(k)/T_m$ 在 $k=2,4,\\ldots,4m-2$ 时为 $1/(2m-1)$、在其他非负整数 $k$ 处为零，就称第 $4m$ 步的条件分布恰为均匀分布。\n\n对每一对这样的 $(U,\\phi)$，下列三个条件是否等价？\n\n1. 第 $8$ 步的条件分布恰为均匀分布。\n2. $U$ 在固定方向基中的每个矩阵元的模都是 $1/\\sqrt{2}$。\n3. 对每个整数 $m\\ge 1$，第 $4m$ 步的条件分布都恰为均匀分布。",
+      "title": "Tamura–Yamagami 两态酉量子游走的 Hadamard 正停留时间刚性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-092515-B8E4-TamuraYamagamiHadamardSojournRigidity",
+  "review_scope": {
+    "boundary_cases": "Cases include m equal to one and two, zero and full-length counts, odd counts, counts greater than the word length, a vanishing return-weight total, and unitaries with zero entries. The positive denominator condition and zero-mass branch handle the degenerate laws.",
+    "correspondence": {
+      "conclusion": "For each such pair the frozen target asserts two equivalences, between exact uniformity at time eight and modulus reciprocal square root of two for all entries, and between the entry criterion and exact uniformity at every positive multiple of four.",
+      "correspondence": "Boolean directions encode the two coordinate projections and signed displacements. The ordered finite word product, return filter and matrix sum encode the walk. The two equivalences share the same modulus criterion and preserve the quantification over the state and the full support including zeros.",
+      "definitions": "Section 2 fixes the standard chirality basis and the left and right row-projected step matrices. It orders products right to left, counts positive intervals by the current location and the departure from zero, coherently sums return operators and squares the resulting state norm. Definition 3.1 specifies the uniform support.",
+      "hypotheses": "The quantified coin is a complex two by two unitary and the initial state is an arbitrary unit column. The walk starts at the origin and uses the fixed left and right coordinate projections. Each assertion of exact uniformity requires positive normalization at that time.",
+      "reviewer": "site-review-lTk1OXdQWHo3QIcH37Ra7SJoHmZYxBjzDCDk51Z-Abs",
+      "scope": "The paper asks about general unitary coins and initial state dependence as future problems. The fixed-basis target covers both within the time-eight and positive-fourfold-time formulation. The separate clause about changes of basis requires a choice of action on the direction projections.",
+      "source_statement": "Read arXiv:2609.05033v1 Section 5, printed page 17, first future-problem paragraph and the next paragraph about varying the initial state. The frozen manuscript adopts the fixed direction basis formulation registered in TrureTuring issue #35030."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the walk predicates locally. The proof citation is the separately pinned TrureTuring declaration exactUniform_rigidity at 1161e97e2525bf5f234321685d4420c8c52f30a4. Konno’s prior standard-Hadamard law and the rotation-family result are recorded as literature context.",
+    "domains": "Positions are integers, direction indices form Fin 2, coins have complex entries, and the two-component initial column is complex. Step counts are natural numbers, weights and conditional masses are real, and the time parameter is a positive natural wherever the target tests uniformity.",
+    "nonvacuity": "The standard Hadamard matrix and the unit column from Theorem 3.1 satisfy the input conditions. Section 4 reports positive total 3/128 at time eight and equal normalized masses at counts two, four and six. The identity coin also lies in the input domain and exemplifies vanishing return weights.",
+    "preparer": "site-publication-5ec3db7d881d3422826a5f0d015e869a31ebcec5",
+    "reviewer": "site-review-lTk1OXdQWHo3QIcH37Ra7SJoHmZYxBjzDCDk51Z-Abs",
+    "source_sha256": "803a929fa52a0c75eb5927ed34858f25d5a055a9d9561970ca2188c2c650bae8",
+    "target_digest": "261de48707b02592f073f3d753fa8b9f09ec3a9621ec1cfd2ab644f261341542"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shunya Tamura",
+      "Tomoki Yamagami"
+    ],
+    "locator": "arXiv:2609.05033v1, §5, p. 17, the paragraphs beginning “As a future problem” and “In this paper, we fixed the initial state”. 第 5 节第 17 页，分别以“As a future problem”和“In this paper, we fixed the initial state”开头的两段。",
+    "path": "README.md",
+    "prior_credit": "Konno established the exact uniform law for the standard Hadamard walk. Tamura and Yamagami, Theorem 3.1, characterized it for real rotation coins with the fixed state $(1,i)^{\\mathsf T}/\\sqrt{2}$ and asked in §5 about general unitary coins and varying initial states. TrureTuring's exactUniform_rigidity settles the fixed direction basis formulation of issue #35030, including time $4$ in the all-times condition.",
+    "revision": "5ec3db7d881d3422826a5f0d015e869a31ebcec5",
+    "sha256": "803a929fa52a0c75eb5927ed34858f25d5a055a9d9561970ca2188c2c650bae8"
+  },
+  "source_digest": "803a929fa52a0c75eb5927ed34858f25d5a055a9d9561970ca2188c2c650bae8",
+  "sources": {
+    "README.md": {
+      "sha256": "803a929fa52a0c75eb5927ed34858f25d5a055a9d9561970ca2188c2c650bae8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix BigOperators\n\n/- The path definitions follow TrureTuring's HadamardSojournRigidity.lean. -/\nprivate abbrev HadamardSojournCoin := Matrix (Fin 2) (Fin 2) ℂ\n\nprivate def hadamardSojournDirection (right : Bool) : Fin 2 := if right then 1 else 0\n\nprivate def hadamardSojournDisplacement (right : Bool) : ℤ := if right then 1 else -1\n\nprivate noncomputable def hadamardSojournStep (U : HadamardSojournCoin) (right : Bool) :\n    HadamardSojournCoin :=\n  fun i j => if i = hadamardSojournDirection right then U i j else 0\n\n/-- The operator for the first move is the rightmost factor. -/\nprivate noncomputable def hadamardSojournWordOperator\n    (U : HadamardSojournCoin) : List Bool → HadamardSojournCoin\n  | [] => 1\n  | right :: rest => hadamardSojournWordOperator U rest * hadamardSojournStep U right\n\n/-- At the origin the next move assigns the interval to a side. -/\nprivate def hadamardSojournPositiveIntervals (x : ℤ) : List Bool → ℕ\n  | [] => 0\n  | right :: rest =>\n    (if 0 < x ∨ (x = 0 ∧ right = true) then 1 else 0) +\n      hadamardSojournPositiveIntervals (x + hadamardSojournDisplacement right) rest\n\nprivate def hadamardSojournWords : ℕ → List (List Bool)\n  | 0 => [[]]\n  | n + 1 => (hadamardSojournWords n).map (false :: ·) ++\n    (hadamardSojournWords n).map (true :: ·)\n\nprivate def hadamardSojournReturningWords (n k : ℕ) : List (List Bool) :=\n  (hadamardSojournWords n).filter fun w =>\n    decide ((w.map hadamardSojournDisplacement).sum = 0 ∧\n      hadamardSojournPositiveIntervals 0 w = k)\n\n/-- Coherent sum of the operators of return paths with the given count. -/\nprivate noncomputable def hadamardSojournAmplitude\n    (U : Matrix (Fin 2) (Fin 2) ℂ) (n k : ℕ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  ((hadamardSojournReturningWords n k).map (hadamardSojournWordOperator U)).sum\n\nprivate noncomputable def hadamardSojournNormSquared (v : Fin 2 → ℂ) : ℝ :=\n  ∑ i, Complex.normSq (v i)\n\nprivate noncomputable def hadamardSojournWeight\n    (U : Matrix (Fin 2) (Fin 2) ℂ) (φ : Fin 2 → ℂ) (n k : ℕ) : ℝ :=\n  hadamardSojournNormSquared (hadamardSojournAmplitude U n k *ᵥ φ)\n\n/-- At time 4m the total weight is positive and the law is uniform on the\npositive even counts strictly below 4m, with zero mass elsewhere. -/\nprivate def hadamardSojournExactUniform\n    (U : Matrix (Fin 2) (Fin 2) ℂ) (φ : Fin 2 → ℂ) (m : ℕ) : Prop :=\n  let total := ∑ j ∈ Finset.range (4 * m + 1), hadamardSojournWeight U φ (4 * m) j\n  0 < total ∧ ∀ k : ℕ,\n    hadamardSojournWeight U φ (4 * m) k / total =\n      if 0 < k ∧ k < 4 * m ∧ Even k then 1 / (2 * (m : ℝ) - 1) else 0\n\n/-- Fixed direction basis formulation of arXiv:2609.05033v1, §5, p. 17. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (U : Matrix (Fin 2) (Fin 2) ℂ) (φ : Fin 2 → ℂ),\n    Uᴴ * U = 1 →\n    (∑ i, Complex.normSq (φ i)) = 1 →\n    (hadamardSojournExactUniform U φ 2 ↔ ∀ i j, ‖U i j‖ = 1 / Real.sqrt 2) ∧\n      ((∀ i j, ‖U i j‖ = 1 / Real.sqrt 2) ↔\n        ∀ m : ℕ, 1 ≤ m → hadamardSojournExactUniform U φ m)\n",
+    "state": "preparing",
+    "target_digest": "261de48707b02592f073f3d753fa8b9f09ec3a9621ec1cfd2ab644f261341542"
+  },
+  "target_id": "proposition"
+}
