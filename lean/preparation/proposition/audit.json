@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both coordinate states and unit states with two nonzero entries are included. Unitary matrices with zero entries are included in the domain.",
+      "clause": "walk-domain-and-unit-inputs",
+      "conclusion": "Every eligible pair is subject to both equivalences in the same fixed left and right coordinate basis.",
+      "definitions": "Fin 2 indexes both directions and Complex.normSq sums the squared absolute values of the two coordinates of the state.",
+      "dependencies": "The target uses Mathlib complex numbers, finite matrices, adjoints and finite sums to express the two source assumptions.",
+      "hypotheses": "The two implications impose the left adjoint identity and unit squared norm. For a square matrix the adjoint identity is equivalent to unitarity.",
+      "nonvacuity": "The identity coin and the first coordinate state satisfy the two hypotheses. The standard Hadamard coin furnishes a balanced example.",
+      "quantifiers": "The outer universal binders range over every complex two-state coin and every complex two-coordinate state before the two hypotheses are imposed.",
+      "scope_and_credit": "Section 2 supplies the direction basis and unit state. Section 5 asks to vary both inputs beyond Theorem 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word has identity operator. The two-move example left then right yields the product QP with the paper notation.",
+      "clause": "direction-projections-and-path-order",
+      "conclusion": "The recursive multiplication puts the first chronological move on the right, so it acts first on the initial column.",
+      "definitions": "False selects the left row and true selects the right row. The remaining row entries are zeroed by multiplication with the coordinate projection.",
+      "dependencies": "The word operator uses the direction-to-index function, row projection and Mathlib matrix multiplication.",
+      "hypotheses": "The ordered steps use the same coin and the same two fixed projections at every position and time.",
+      "nonvacuity": "The left-then-right word is an explicit nonempty instance. For the standard Hadamard coin its QP product is nonzero.",
+      "quantifiers": "The word operator is defined for each finite list of left and right choices and every coin in the fixed coordinate system.",
+      "scope_and_credit": "The row splitting P and Q and the right-to-left product convention come from Section 2, printed page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A left departure from zero contributes zero. An interval from positive one back to zero contributes one because its starting position is positive.",
+      "clause": "positive-interval-rule",
+      "conclusion": "A step contributes one precisely when the current position is positive or it is zero and the step goes right.",
+      "definitions": "A right move increases the current integer position by one. At the origin true therefore means that the following position is positive one.",
+      "dependencies": "The count uses the integer displacement function and addition of the indicator contributions as natural numbers.",
+      "hypotheses": "Position starts at zero for the counted return words and the displacement of each move is either negative one or positive one.",
+      "nonvacuity": "The return word right then left contributes two and left then right contributes zero, the two behaviours distinguished in Section 2.",
+      "quantifiers": "The recursion processes each interval along the word in chronological order, beginning at the supplied integer position.",
+      "scope_and_credit": "The positive interval convention is stated in Section 2, printed page 4, where the authors credit Konno.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty class has the zero matrix. A count exceeding the length therefore has zero amplitude under the natural count extension.",
+      "clause": "return-paths-and-coherent-amplitude",
+      "conclusion": "The sum is taken over complex matrix operators with all such words included once, yielding the coherent return amplitude.",
+      "definitions": "A word returns to the origin exactly when its integer displacement sum is zero. The count is computed from initial position zero.",
+      "dependencies": "The implementation uses the word enumeration and ordered product, the positive interval recursion and a list sum of matrices.",
+      "hypotheses": "The path contributes exactly when the return test and the specified positive interval count both hold.",
+      "nonvacuity": "At length two the two words with zero displacement fall at counts zero and two, agreeing with the explicit QP and PQ examples.",
+      "quantifiers": "For each natural length and count the recursive enumeration lists every directional word of that length exactly once before filtering.",
+      "scope_and_credit": "Section 2, printed page 4, defines the return amplitude as the zero-endpoint instance of the more general path sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero amplitude or a state annihilated by that amplitude gives real weight zero. An empty return class is one such case.",
+      "clause": "squared-state-weight",
+      "conclusion": "The resulting real weight is nonnegative and incorporates interference between the operators in the coherent sum.",
+      "definitions": "Matrix-vector multiplication forms the amplitude column, and summing its two squared complex norms gives the real squared Euclidean norm.",
+      "dependencies": "The weight depends on the return amplitude, Mathlib matrix-vector multiplication and Complex.normSq.",
+      "hypotheses": "The positive sojourn count and return condition enter through the amplitude. The target later applies the formula to unit state vectors.",
+      "nonvacuity": "Section 4 gives a concrete nonzero weight of 1/128 at count two for the standard Hadamard coin at step eight.",
+      "quantifiers": "The weight is defined for both coin coordinates after applying the amplitude for each length and count to the same initial state.",
+      "scope_and_credit": "Section 2, printed page 4, defines the weight. Section 3 distinguishes the amplitude generating function from weight coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the total is zero the predicate is false, as required by the source convention that the conditional law is then undefined.",
+      "clause": "positive-normalization",
+      "conclusion": "On times with positive total, real division gives the normalized count weight used in the uniformity test.",
+      "definitions": "Finset.range (4 * m + 1) lists the inclusive source bounds. The numerator and total are both real weights.",
+      "dependencies": "The total is a finite sum of the squared state weights and the predicate uses ordered real arithmetic.",
+      "hypotheses": "Strict positivity of the total is conjoined inside each exact uniformity test, as the condition for forming the conditional law.",
+      "nonvacuity": "The Hadamard example on printed page 15 has total 3/128 at time eight. Identity has no nonzero return operator at positive times.",
+      "quantifiers": "For each time four times m the denominator sums all counts from zero through that time and serves all natural count values.",
+      "scope_and_credit": "Section 2, printed page 4, supplies the positive denominator convention. Section 3.1 specializes the normalization to times divisible by four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero, the full length, odd counts and counts above the length all lie outside the support. At m equal to one the support is exactly count two.",
+      "clause": "uniform-support-and-zero-mass",
+      "conclusion": "Every supported count has the same reciprocal mass and every other natural count must have zero mass.",
+      "definitions": "Positivity, strict inequality below four times m and evenness give exactly the 2m−1 enumerated counts, with the denominator interpreted in the reals.",
+      "dependencies": "This test uses the previously defined weights and normalization, along with natural order and parity and a real denominator.",
+      "hypotheses": "The enclosing predicate includes positive total and the two use sites require m equal to two or m at least one.",
+      "nonvacuity": "At m equal to two there are three supported counts, each with mass one third in the paper’s Hadamard example.",
+      "quantifiers": "Every natural count is covered by the equality at each positive integer value of m occurring in the proposition.",
+      "scope_and_credit": "The support and mass come from Definition 3.1, printed page 13, with the positive total inherited from Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-entry unitary coins are admitted by the hypotheses and cannot satisfy the entry-modulus condition. Time-eight support is counts two, four and six.",
+      "clause": "time-eight-if-and-only-if-moduli",
+      "conclusion": "Time-eight exact uniformity implies the entry-modulus condition and that condition implies time-eight exact uniformity for the given unit state.",
+      "definitions": "The uniformity predicate at parameter two tests time eight. The real square root is taken before dividing one by it.",
+      "dependencies": "Both sides are expressed with Mathlib real norms and the frozen return-law predicate evaluated at natural parameter two.",
+      "hypotheses": "The outer hypotheses require a complex unitary coin and a unit initial vector, with the standard direction projections.",
+      "nonvacuity": "The paper computes a time-eight uniform law for the standard Hadamard coin and its fixed unit state, an instance of the two conditions.",
+      "quantifiers": "The first equivalence holds for each eligible coin-state pair and tests all four matrix entries of the same coin.",
+      "scope_and_credit": "Theorem 3.1 gives a rotation-family result. Section 5 prompts the generalization, and the fixed-basis entry criterion is the TrureTuring formulation in issue #35030.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The time-four case is included with its single supported count. Time zero is excluded. The time-eight instance belongs to the quantified family.",
+      "clause": "moduli-if-and-only-if-all-positive-fourfold-times",
+      "conclusion": "Balanced moduli imply uniformity at every specified time, and uniformity at all those times implies balanced moduli.",
+      "definitions": "The left side tests each entry modulus and the right side applies the same return-law definition independently at each positive multiple of four.",
+      "dependencies": "The second equivalence uses the same exact uniformity and modulus expressions as the first, together with natural-number bounds.",
+      "hypotheses": "The unitary and unit-norm hypotheses apply to both directions, with positive total required at each time asserted to be uniform.",
+      "nonvacuity": "Theorem 3.1’s Hadamard implication cites Konno’s law for every m at least one, supplying a standard coin and state witness.",
+      "quantifiers": "The all-times condition quantifies over each natural m at least one for the same coin and the same unit state in the outer binders.",
+      "scope_and_credit": "Theorem 3.1 states m at least two for its rotation-family equivalence. Its cited Hadamard implication and Definition 3.1 include m equal to one. The fixed-basis all-state result is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "29adc8b3bd2647122ad20baf5ec2bb27f512e85f91937706731d9353d163e683",
+  "repository": "lean4human/L4H-20261210-092515-B8E4-TamuraYamagamiHadamardSojournRigidity",
+  "reviewer_operation": "site-review-lTk1OXdQWHo3QIcH37Ra7SJoHmZYxBjzDCDk51Z-Abs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the full registered fixed-direction proposition from the two Section 5 future-problem paragraphs and issue #35030. The matched clauses account for the walk domain, both hypotheses, chronological step products, the zero-departure rule, coherent amplitudes, squared state weights, the positive normalization, the entire support, and both equivalences for every coin-state pair. The all-time direction includes time four as in Definition 3.1. The wider question about basis changes is separately located in the first future-problem paragraph.",
+  "source_digest": "803a929fa52a0c75eb5927ed34858f25d5a055a9d9561970ca2188c2c650bae8",
+  "target_id": "proposition"
+}

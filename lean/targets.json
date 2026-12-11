@@ -24,6 +24,30 @@
           "value": "只要有一个单位初态在第 $8$ 步给出精确均匀分布，就能确定硬币矩阵元的模，并推出每个单位初态在所有正的四倍数时刻都给出相应的均匀分布。"
         }
       },
+      "review": {
+        "boundary_cases": "Cases include m equal to one and two, zero and full-length counts, odd counts, counts greater than the word length, a vanishing return-weight total, and unitaries with zero entries. The positive denominator condition and zero-mass branch handle the degenerate laws.",
+        "correspondence": {
+          "conclusion": "For each such pair the frozen target asserts two equivalences, between exact uniformity at time eight and modulus reciprocal square root of two for all entries, and between the entry criterion and exact uniformity at every positive multiple of four.",
+          "correspondence": "Boolean directions encode the two coordinate projections and signed displacements. The ordered finite word product, return filter and matrix sum encode the walk. The two equivalences share the same modulus criterion and preserve the quantification over the state and the full support including zeros.",
+          "definitions": "Section 2 fixes the standard chirality basis and the left and right row-projected step matrices. It orders products right to left, counts positive intervals by the current location and the departure from zero, coherently sums return operators and squares the resulting state norm. Definition 3.1 specifies the uniform support.",
+          "hypotheses": "The quantified coin is a complex two by two unitary and the initial state is an arbitrary unit column. The walk starts at the origin and uses the fixed left and right coordinate projections. Each assertion of exact uniformity requires positive normalization at that time.",
+          "reviewer": "site-review-lTk1OXdQWHo3QIcH37Ra7SJoHmZYxBjzDCDk51Z-Abs",
+          "scope": "The paper asks about general unitary coins and initial state dependence as future problems. The fixed-basis target covers both within the time-eight and positive-fourfold-time formulation. The separate clause about changes of basis requires a choice of action on the direction projections.",
+          "source_statement": "Read arXiv:2609.05033v1 Section 5, printed page 17, first future-problem paragraph and the next paragraph about varying the initial state. The frozen manuscript adopts the fixed direction basis formulation registered in TrureTuring issue #35030."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the walk predicates locally. The proof citation is the separately pinned TrureTuring declaration exactUniform_rigidity at 1161e97e2525bf5f234321685d4420c8c52f30a4. Konno’s prior standard-Hadamard law and the rotation-family result are recorded as literature context.",
+        "domains": "Positions are integers, direction indices form Fin 2, coins have complex entries, and the two-component initial column is complex. Step counts are natural numbers, weights and conditional masses are real, and the time parameter is a positive natural wherever the target tests uniformity.",
+        "evidence": {
+          "audit_sha256": "604f757e1b64fc5765a41322c3ac953b695c9bea1c0e4980534e9a8cfe19c0e2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "29adc8b3bd2647122ad20baf5ec2bb27f512e85f91937706731d9353d163e683"
+        },
+        "nonvacuity": "The standard Hadamard matrix and the unit column from Theorem 3.1 satisfy the input conditions. Section 4 reports positive total 3/128 at time eight and equal normalized masses at counts two, four and six. The identity coin also lies in the input domain and exemplifies vanishing return weights.",
+        "preparer": "site-publication-5ec3db7d881d3422826a5f0d015e869a31ebcec5",
+        "reviewer": "site-review-lTk1OXdQWHo3QIcH37Ra7SJoHmZYxBjzDCDk51Z-Abs",
+        "source_sha256": "803a929fa52a0c75eb5927ed34858f25d5a055a9d9561970ca2188c2c650bae8",
+        "target_digest": "261de48707b02592f073f3d753fa8b9f09ec3a9621ec1cfd2ab644f261341542"
+      },
       "source": {
         "authors": [
           "Shunya Tamura",
@@ -35,7 +59,7 @@
         "revision": "5ec3db7d881d3422826a5f0d015e869a31ebcec5",
         "sha256": "803a929fa52a0c75eb5927ed34858f25d5a055a9d9561970ca2188c2c650bae8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "261de48707b02592f073f3d753fa8b9f09ec3a9621ec1cfd2ab644f261341542"
     }
   }
